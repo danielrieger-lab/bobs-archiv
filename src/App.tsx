@@ -2371,11 +2371,10 @@ export default function App() {
       </footer>
 
       {isWelcomeNoticeOpen ? (
-        <div className="welcome-notice-backdrop">
+        <div className="welcome-notice-container">
           <section
             className="welcome-notice"
-            role="dialog"
-            aria-modal="true"
+            role="status"
             aria-labelledby="welcome-notice-title"
           >
             <h2 id="welcome-notice-title">Hinweis</h2>
@@ -2386,7 +2385,6 @@ export default function App() {
             <button
               type="button"
               className="welcome-notice-button"
-              autoFocus
               onClick={() => setIsWelcomeNoticeOpen(false)}
             >
               Schließen
