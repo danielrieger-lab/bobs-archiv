@@ -184,6 +184,53 @@ h1 {
   border-color: #00ADEC;
   color: #00ADEC;
 }
+
+.welcome-notice-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  padding-bottom: calc(20px + env(safe-area-inset-bottom));
+  background: rgba(0, 0, 0, 0.78);
+  backdrop-filter: blur(8px);
+}
+
+.welcome-notice {
+  width: min(100%, 480px);
+  padding: 24px;
+  border: 1px solid rgba(0, 173, 236, 0.38);
+  border-radius: 20px;
+  background: #0f172a;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.65);
+}
+
+.welcome-notice h2 {
+  margin: 0 0 16px;
+  color: #00ADEC;
+}
+
+.welcome-notice p {
+  color: #e2e8f0;
+  line-height: 1.6;
+}
+
+.welcome-notice-button {
+  width: 100%;
+  min-height: 48px;
+  margin-top: 8px;
+  border: 0;
+  border-radius: 12px;
+  background: #00ADEC;
+  color: #00131b;
+  font-weight: 700;
+}
+
+.welcome-notice-button:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
   color: #fff;
   border-radius: 999px;
   padding: 8px 12px;

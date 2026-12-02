@@ -596,6 +596,7 @@ function isEpisodeRated(play: Radioplay): boolean {
 
 export default function App() {
   const [radioplays, setRadioplays] = useState<Radioplay[]>(loadRadioplays);
+  const [isWelcomeNoticeOpen, setIsWelcomeNoticeOpen] = useState(true);
   const [selectedId, setSelectedId] = useState('');
   const [isStatsOpen, setIsStatsOpen] = useState(false);
   const [archiveSearch, setArchiveSearch] = useState('');
@@ -2368,6 +2369,31 @@ export default function App() {
           </svg>
         </button>
       </footer>
+
+      {isWelcomeNoticeOpen ? (
+        <div className="welcome-notice-backdrop">
+          <section
+            className="welcome-notice"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="welcome-notice-title"
+          >
+            <h2 id="welcome-notice-title">Hinweis</h2>
+            <p>
+              Danke dass du Bobs Archiv genutz hast, wir ziehen bald in ein neues Ökosystem mit neuen Features um!
+            </p>
+            <p>Freu dich auf Wrapped, Social Features und vieles mehr!</p>
+            <button
+              type="button"
+              className="welcome-notice-button"
+              autoFocus
+              onClick={() => setIsWelcomeNoticeOpen(false)}
+            >
+              Schließen
+            </button>
+          </section>
+        </div>
+      ) : null}
     </main>
   );
 }
